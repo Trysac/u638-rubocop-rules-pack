@@ -1,0 +1,1 @@
+{"lang": "ruby", "package": "u638-rubocop-rules-pack", "commands": {"install": [["bundle", "install"]], "check": [["ruby", "scripts/check.rb"]]}}
