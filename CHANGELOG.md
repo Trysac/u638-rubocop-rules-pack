@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add the rubocop-rules-pack plugin with the cops RulesPack/LayerDependency, SwallowedError, ArrayIncludeInLoop, QueryInLoop, DirectClock, SortFirst (autocorrected) and LongParameterBoolean.
 - Initial project structure from the factory utility template.

@@ -1,32 +1,13 @@
 # Architecture
 
-## Purpose
+`rubocop-rules-pack` is a RuboCop plugin built on LintRoller. It uses only the Ruby standard library at runtime, plus `rubocop` and `lint_roller` as declared dependencies.
 
-The gem `u638-rubocop-rules-pack` is a small, dependency-free Ruby library: RuboCop cops for architecture and performance: forbidden constants per folder, rescued errors, repeated queries and slow array use
-
-## Shape
-
-```text
-caller code --> require "trysac/rubocop_rules_pack" (lib/trysac/rubocop_rules_pack.rb)
-                    |
-                    +-- module Trysac::RubocopRulesPack (lib/trysac/rubocop_rules_pack/)
-                          +-- modules with pure module functions; no I/O, no global mutable state
-                          +-- @api private helpers (optional)
-```
-
-- **Public API**: every public module, class, constant and method under `lib/` that is not marked
-  `@api private`. Private helpers may change without a major version.
-- **Errors**: invalid input raises an `ArgumentError` subclass of the library (such as
-  `BlankInputError`) documented with `@raise`. The library never prints, exits, monkey-patches
-  core classes or changes global state.
-- **Side effects**: none. If a feature needs I/O, accept an IO object, a string or a small duck
-  type instead of opening files, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/check.rb` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
+- `lib/rubocop/rules/pack.rb` is the entry point. RuboCop and Bundler load it from `rubocop-rules-pack` by converting the dashes to folders.
+- The gem metadata key `default_lint_roller_plugin` names the plugin class, so `plugins: rubocop-rules-pack` needs no other setting.
+- `RuboCop::RulesPack::Plugin` returns `lib/config/default.yml` as the default configuration. Each cop has its section there.
+- The cops live in `RuboCop::Cop::RulesPack`. `LoopHelper` finds the loop block that contains a node and stops at method boundaries.
+- `Trysac::RubocopRulesPack` holds the framework-free helpers: `Text.to_posix`, `PathMatcher.matches?` (whole path segments, size limited) and the typed errors, which derive from `Error` and carry a stable `code`.
 
 ## Decisions
 
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+Cops report only what the syntax proves; there is no type analysis. The only autocorrection is `SortFirst`, because it has a single correct answer. Corrections that would change behaviour are not offered.

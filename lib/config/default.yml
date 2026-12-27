@@ -1,0 +1,53 @@
+# Default configuration of rubocop-rules-pack.
+RulesPack/LayerDependency:
+  Description: 'Forbids configured constants in configured folders.'
+  Enabled: true
+  VersionAdded: '0.1.0'
+  # List of {Path: folder, Forbidden: [constants]}.
+  Rules: []
+
+RulesPack/SwallowedError:
+  Description: 'Flags broad rescues whose body is empty or only nil.'
+  Enabled: true
+  VersionAdded: '0.1.0'
+  BroadClasses:
+    - StandardError
+    - Exception
+
+RulesPack/ArrayIncludeInLoop:
+  Description: 'Flags Array#include? on a local array inside a loop; use a Set.'
+  Enabled: true
+  VersionAdded: '0.1.0'
+  LoopMethods: []
+
+RulesPack/QueryInLoop:
+  Description: 'Flags model queries such as User.find inside a loop.'
+  Enabled: true
+  VersionAdded: '0.1.0'
+  LoopMethods: []
+  QueryMethods:
+    - find
+    - find_by
+    - find_by!
+    - where
+    - exists?
+    - count
+    - pluck
+
+RulesPack/DirectClock:
+  Description: 'Flags Time.now, Date.today and DateTime.now in configured folders.'
+  Enabled: false
+  VersionAdded: '0.1.0'
+  # Empty means every file.
+  Folders: []
+
+RulesPack/SortFirst:
+  Description: 'Replaces sort.first with min and sort.last with max.'
+  Enabled: true
+  VersionAdded: '0.1.0'
+
+RulesPack/LongParameterBoolean:
+  Description: 'Flags calls with several literal true or false positional arguments.'
+  Enabled: true
+  VersionAdded: '0.1.0'
+  MinBooleans: 2
