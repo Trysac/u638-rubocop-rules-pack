@@ -4,9 +4,9 @@
 
 | Tool | Why |
 |---|---|
-| Ruby 4.0 | The current stable branch (normal maintenance); frozen string literals in every file. |
+| Ruby 4.0 | The current stable branch; frozen string literals in every file. |
 | Bundler | The standard dependency manager; `Gemfile.lock` committed, frozen installs, gem built from `library.gemspec`. |
-| RuboCop + rubocop-rspec | Layout (format gate) and every other cop, Security and RSpec included (lint gate). |
+| RuboCop + rubocop-rspec | Layout (format gate) and the other cops, Security and RSpec included (lint gate). |
 | RSpec + SimpleCov | Specs, seeded property specs and line coverage of `lib/` (read by the gate). |
 | YARD | The docs gate: every public module, class, constant and method documented (`yard stats --list-undoc`). |
 | Semgrep CE + OSV-Scanner | The factory's own rules; OSV advisories over `Gemfile.lock`. |

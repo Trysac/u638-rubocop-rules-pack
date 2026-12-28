@@ -1,49 +1,80 @@
 # rubocop-rules-pack
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/u638-rubocop-rules-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/u638-rubocop-rules-pack/actions/workflows/ci.yml)
-
-RuboCop cops for architecture and performance: forbidden constants per folder, rescued errors, repeated queries and slow array use
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+RuboCop cops for architecture and performance: forbidden constants per folder, swallowed errors, repeated queries and slow array use.
 
 ## Install
 
+The gem is not published to RubyGems yet. Install it from the repository:
+
 ```ruby
 # Gemfile
-gem "u638-rubocop-rules-pack"
+gem "rubocop-rules-pack", git: "https://github.com/Trysac/u638-rubocop-rules-pack"
 ```
-
-Until it is published on RubyGems, point the Gemfile at a release tag:
-`gem "u638-rubocop-rules-pack", git: "https://github.com/Trysac/u638-rubocop-rules-pack", tag: "v0.1.0"`. Requires Ruby 4.0 or newer. No
-dependencies outside the Ruby standard library.
 
 ## Usage
 
-```ruby
-require "trysac/rubocop_rules_pack"
+Enable the plugin and configure the cops in `.rubocop.yml`:
 
-# normalize trims surrounding whitespace and lower-cases the text.
-Trysac::RubocopRulesPack::Text.normalize("  Hello World ") # => "hello world"
+```yaml
+# .rubocop.yml
+plugins: rubocop-rules-pack
 
-# Blank input is rejected explicitly instead of returning an empty string.
-Trysac::RubocopRulesPack::Text.normalize("   ") # raises Trysac::RubocopRulesPack::BlankInputError ("input is blank")
+RulesPack/LayerDependency:
+  Rules:
+    - Path: app/domain
+      Forbidden:
+        - ActiveRecord
+
+RulesPack/DirectClock:
+  Enabled: true
+  Folders:
+    - app/services
 ```
 
-## Documentation
+| Cop | What it flags |
+|---|---|
+| `RulesPack/LayerDependency` | A constant that a folder may not use. |
+| `RulesPack/SwallowedError` | `rescue StandardError` (or bare, or `Exception`) with an empty or `nil` body. |
+| `RulesPack/ArrayIncludeInLoop` | `ids.include?(x)` in a loop when `ids` is a local array; suggests `to_set`. |
+| `RulesPack/QueryInLoop` | `User.find(id)` or `User.where(...)` inside a loop. |
+| `RulesPack/DirectClock` | `Time.now`, `Date.today`, `DateTime.now` in configured folders. Disabled by default. |
+| `RulesPack/SortFirst` | `list.sort.first` and `list.sort.last`; autocorrected to `min` and `max`. |
+| `RulesPack/LongParameterBoolean` | Two or more literal `true`/`false` positional arguments. |
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+From Ruby:
+
+```ruby
+require "rubocop/rules/pack"
+
+puts RuboCop::Cop::RulesPack::SortFirst.cop_name
+puts Trysac::RubocopRulesPack::PathMatcher.matches?("app/domain/order.rb", "app/domain")
+```
+
+## Public API
+
+- `RuboCop::Cop::RulesPack::*`: the seven cops listed above.
+- `RuboCop::RulesPack::Plugin`: returns `lib/config/default.yml` as the default configuration, loaded through LintRoller.
+- `Trysac::RubocopRulesPack::Text.to_posix`: converts a path to POSIX form.
+- `Trysac::RubocopRulesPack::PathMatcher.matches?(path, folder)`: true when the folder matches whole path segments. The input size is limited.
+- Errors: invalid input raises typed errors that derive from `Trysac::RubocopRulesPack::Error`; each has a stable `code`.
+
+## Limits
+
+- Cops report only what the syntax proves. There is no type analysis.
+- `RulesPack/DirectClock` with an empty `Folders` list applies to every file.
+- `RulesPack/SwallowedError` flags only a bare `rescue`, `StandardError` and `Exception`. Empty rescues of specific classes are left to `Lint/SuppressedException`.
+- `SortFirst` is the only cop with an autocorrection.
 
 ## How to verify
 
-Run `make ci` from the repository root. It runs the same gate as the factory and CI, and it must pass before a pull request.
+```sh
+bundle install
+bundle exec rspec
+ruby scripts/check.rb
+```
 
-## License
+The specs include a run of real RuboCop in a separate process on a temporary fixture project. No conformance suite is used. The package is not uploaded to any registry.
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+## Security
+
+See [docs/SECURITY.md](docs/SECURITY.md) for the threat model and the limits of the library.

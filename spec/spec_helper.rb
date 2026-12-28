@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
-require "trysac/rubocop_rules_pack"
+require "rubocop/rules/pack"
+require "rubocop/rspec/support"
+require_relative "support/cop_context"
 
 RSpec.configure do |config|
   config.expect_with :rspec do |expectations|

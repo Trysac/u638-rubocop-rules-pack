@@ -1,7 +1,9 @@
 PATH
   remote: .
   specs:
-    u638-rubocop-rules-pack (0.1.0)
+    rubocop-rules-pack (0.1.0)
+      lint_roller (>= 1.1, < 2)
+      rubocop (>= 1.80, < 2)
 
 GEM
   remote: https://rubygems.org/
@@ -88,8 +90,8 @@ DEPENDENCIES
   rspec (~> 3.13)
   rubocop (~> 1.81)
   rubocop-rspec (~> 3.7)
+  rubocop-rules-pack!
   simplecov (~> 1.4)
-  u638-rubocop-rules-pack!
   yard (~> 0.9)
 
 CHECKSUMS
@@ -122,10 +124,10 @@ CHECKSUMS
   rubocop (1.92.2) sha256=14fb31eed143a0dc6f78186c550c1715e81cd38f59d05d1165050e445c1f5382
   rubocop-ast (1.51.0) sha256=0ec311e36b191b3872d909078a35274e962ae97dbce64be6812d145ca59acfcb
   rubocop-rspec (3.10.2) sha256=0b3e2ecc592cd10ecbf0095bb58d1e357905276e069643523cc19eb7495f65e2
+  rubocop-rules-pack (0.1.0)
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   simplecov (1.4.0) sha256=117ba07643c5f3a26faa127ef622740c0f07c07c11c132d53fc9c26512376bf4
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
-  u638-rubocop-rules-pack (0.1.0)
   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
   yard (0.9.45) sha256=52e211493f7cb8a3ebf7e104a25a1e73937a3103092545d34cb88fafebb3dc51

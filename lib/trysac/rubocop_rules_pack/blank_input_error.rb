@@ -2,12 +2,12 @@
 
 module Trysac
   module RubocopRulesPack
-    # Raised when the input is empty or only whitespace, instead of returning an empty string.
-    class BlankInputError < ArgumentError
-      # Creates the error with the message "input is blank".
-      def initialize
-        super("input is blank")
-      end
+    # Raised when a path or folder setting is nil or blank.
+    class BlankInputError < Error
+      # Stable code of this error class.
+      CODE = "blank_input"
+      # Message used when none is given.
+      DEFAULT_MESSAGE = "input is blank"
     end
   end
 end
