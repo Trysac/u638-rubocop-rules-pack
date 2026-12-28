@@ -11,8 +11,6 @@ The gem is not published to RubyGems yet. Install it from the repository:
 gem "rubocop-rules-pack", git: "https://github.com/Trysac/u638-rubocop-rules-pack"
 ```
 
-The gemspec packages only `lib/**/*.rb`, so `lib/config/default.yml` is not included in a built gem until the gemspec glob is widened.
-
 ## Usage
 
 Enable the plugin and configure the cops in `.rubocop.yml`:
